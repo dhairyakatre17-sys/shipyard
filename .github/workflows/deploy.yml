@@ -1,0 +1,115 @@
+name: Deploy ShipYard to Pages
+
+on:
+  push:
+    branches: [main, feature/deploy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shipyard-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Prepare Pages output
+        if: github.ref == 'refs/heads/main'
+        run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: out
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/feature/deploy'
+        with:
+          name: production-export
+          path: out
+          retention-days: 7
+
+  audit:
+    if: github.ref == 'refs/heads/feature/deploy'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/deploy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: production-export
+          path: ${{ runner.temp }}/site/shipyard
+      - name: Measure the production export on mobile
+        run: |
+          python3 -m http.server 3100 --directory "$RUNNER_TEMP/site" > "$RUNNER_TEMP/server.log" 2>&1 &
+          npm install --prefix "$RUNNER_TEMP/lighthouse" lighthouse@13.9.1
+          export CHROME_PATH="$(command -v google-chrome)"
+          node "$RUNNER_TEMP/lighthouse/node_modules/lighthouse/cli/index.js" "http://127.0.0.1:3100/shipyard/" --only-categories=performance --form-factor=mobile --chrome-flags="--headless --disable-gpu" --output=json --output=html --output-path="$RUNNER_TEMP/shipyard" --quiet
+          mkdir -p docs
+          google-chrome --headless --disable-gpu --hide-scrollbars --user-data-dir="$RUNNER_TEMP/report-profile" --window-size=1440,1000 --virtual-time-budget=5000 --screenshot="$GITHUB_WORKSPACE/docs/lighthouse-mobile.png" "file://$RUNNER_TEMP/shipyard.report.html"
+          test -s docs/lighthouse-mobile.png
+          node scripts/record-lighthouse.mjs "$RUNNER_TEMP/shipyard.report.json" "http://127.0.0.1:3100/shipyard/" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the full Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse-report
+          path: |
+            ${{ runner.temp }}/shipyard.report.html
+            ${{ runner.temp }}/shipyard.report.json
+          if-no-files-found: warn
+      - name: Commit the measured report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/lighthouse-mobile.png docs/lighthouse-mobile-summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record production mobile Lighthouse report"
+            git push origin HEAD:feature/deploy
+          fi
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify published catalog and product pages
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+        run: node scripts/verify-pages.mjs "$PAGES_URL"
