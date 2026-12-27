@@ -2,12 +2,30 @@
 
 A nautical field-supply catalog built with Next.js and TypeScript.
 
+## Live site
+
+[https://dhairyakatre17-sys.github.io/shipyard/](https://dhairyakatre17-sys.github.io/shipyard/)
+
+Lighthouse mobile Performance: **<!-- score -->Pending production audit<!-- /score -->**
+
+Last measured: <!-- measured -->Pending<!-- /measured -->
+
+The [mobile report screenshot](docs/lighthouse-mobile.png) and [audit summary](docs/lighthouse-mobile-summary.json) are generated from the live site.
+
 ## Run locally
 
-Run `npm ci` followed by `npm run dev`. Open http://localhost:3000.
+```sh
+npm ci
+npm run dev
+```
 
-## Checks
+Open http://localhost:3000. Product pages are generated from `app/data/products.ts`.
 
-Run `npm run lint` and `npm run build`.
+## Production build
 
-The catalog lives in app/data/products.ts. Product pages are pre-rendered with generateStaticParams.
+```sh
+npm run lint
+npm run build
+```
+
+The static export is written to `out/`. GitHub Actions publishes it to the `/shipyard` base path. Product photos use pre-generated responsive WebP sizes, and the hero is preloaded. [Photo credits](public/products/credits.txt) are included in the site.

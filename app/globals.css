@@ -84,3 +84,18 @@ dt{color:var(--muted)}dd{margin:0;font-weight:700}
 .more-reviews{cursor:pointer;font-weight:700}
 .more-reviews:focus-visible,select:focus-visible{outline:3px solid #b85d2e;outline-offset:3px}
 @media(max-width:700px){.review-list{grid-template-columns:1fr}.reviews-summary{grid-template-columns:90px minmax(0,1fr);gap:10px}}
+
+/* Static hero art and resilient route states */
+.hero-art{display:block;object-fit:contain}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.loading-shell{flex:1;padding:28px 0 60px}
+.loading-hero,.loading-card{background:#e3e8dc;border-radius:16px}
+.loading-hero{min-height:300px}
+.loading-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px;margin-top:38px}
+.loading-card{aspect-ratio:1.2}
+.state-panel{flex:1;padding:60px 0}
+.state-panel h1{font:400 clamp(42px,6vw,72px)/1 Georgia,serif;letter-spacing:-.05em;margin:12px 0}
+.state-panel p{color:var(--muted);font-size:17px;line-height:1.6}
+.state-actions{display:flex;align-items:center;gap:20px;margin-top:24px}
+.state-button{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:12px 18px;cursor:pointer}
+.state-button:focus-visible{outline:3px solid #b85d2e;outline-offset:4px}

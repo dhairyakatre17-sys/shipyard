@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300">
+  <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#a9c8bd" stroke-opacity=".16"/></pattern></defs>
+  <rect width="560" height="300" fill="url(#grid)"/><circle cx="378" cy="95" r="46" fill="#e89b68"/><circle cx="378" cy="95" r="56" stroke="#e89b68" stroke-opacity=".42" fill="none"/>
+  <g fill="none" stroke="#a9c8bd" stroke-opacity=".42">
+    <path d="M0 191Q53 172 107 192T215 192T323 192T431 192T560 192"/>
+    <path d="M0 201Q53 182 107 202T215 202T323 202T431 202T560 202"/>
+    <path d="M0 214Q53 195 107 215T215 215T323 215T431 215T560 215"/>
+    <path d="M0 227Q53 208 107 228T215 228T323 228T431 228T560 228"/>
+    <path d="M0 241Q53 222 107 242T215 242T323 242T431 242T560 242"/>
+    <path d="M0 255Q53 236 107 256T215 256T323 256T431 256T560 256"/>
+    <path d="M0 270Q53 251 107 271T215 271T323 271T431 271T560 271"/>
+    <path d="M0 285Q53 266 107 286T215 286T323 286T431 286T560 286"/>
+  </g>
+  <g stroke="#123c3a" stroke-width="3" stroke-linejoin="round"><path d="M246 38V183" stroke="#f5e9ce" stroke-width="5"/><path d="M237 47 L157 163 L237 163Z" fill="#f3e6ca"/><path d="M255 52 L333 164 L255 164Z" fill="#c1d6c6"/><path d="M230 67L178 151H230 M262 76L316 153H262" fill="none" stroke="#809f90" stroke-width="2"/><path d="M138 175 Q241 187 347 173 L320 199 Q235 214 164 198Z" fill="#e69a67"/><path d="M151 184Q242 198 333 183" fill="none"/></g>
+  <g fill="#b6cdbf" font-family="monospace" font-size="10" letter-spacing="2"><text x="19" y="24">SY / 01</text><text x="437" y="286">COAST SERIES</text></g>
+</svg>
