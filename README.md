@@ -10,7 +10,7 @@ Lighthouse mobile Performance: **<!-- score -->Pending production audit<!-- /sco
 
 Last measured: <!-- measured -->Pending<!-- /measured -->
 
-The [mobile report screenshot](docs/lighthouse-mobile.png) and [audit summary](docs/lighthouse-mobile-summary.json) are generated from the live site.
+The Pages site publishes when this change is merged into main. The [mobile report screenshot](docs/lighthouse-mobile.png) and [audit summary](docs/lighthouse-mobile-summary.json) are generated from the live site.
 
 ## Run locally
 
@@ -28,4 +28,4 @@ npm run lint
 npm run build
 ```
 
-The static export is written to `out/`. GitHub Actions publishes it to the `/shipyard` base path. Product photos use pre-generated responsive WebP sizes, and the hero is preloaded. [Photo credits](public/products/credits.txt) are included in the site.
+The static export is written to `out/`. GitHub Actions publishes it to the `/shipyard` base path. Product photos use pre-generated responsive WebP sizes, and the first product photograph is preloaded. [Photo credits](public/products/credits.txt) are included in the site.
