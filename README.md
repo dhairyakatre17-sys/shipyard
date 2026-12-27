@@ -10,9 +10,9 @@ A nautical field-supply catalog built with Next.js and TypeScript.
 
 [https://dhairyakatre17-sys.github.io/shipyard/](https://dhairyakatre17-sys.github.io/shipyard/)
 
-Lighthouse mobile Performance: **<!-- score -->99/100<!-- /score -->**
+Lighthouse mobile Performance: **<!-- score -->96/100<!-- /score -->**
 
-Last measured: <!-- measured -->2026-12-27T05:34:04.227Z<!-- /measured -->
+Last measured: <!-- measured -->2026-12-27T05:53:51.556Z<!-- /measured -->
 
 The Pages site publishes when this change is merged into main. The [mobile report screenshot](docs/lighthouse-mobile.png) and [audit summary](docs/lighthouse-mobile-summary.json) come from the production static export served locally on the Actions runner.
 

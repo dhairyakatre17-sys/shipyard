@@ -1,13 +1,13 @@
 {
   "url": "http://127.0.0.1:3100/shipyard/",
-  "measuredAt": "2026-12-27T05:34:04.227Z",
+  "measuredAt": "2026-12-27T05:53:51.556Z",
   "lighthouseVersion": "13.9.1",
   "formFactor": "mobile",
-  "performanceScore": 99,
+  "performanceScore": 96,
   "metrics": {
     "first-contentful-paint": "0.9 s",
     "largest-contentful-paint": "1.1 s",
-    "total-blocking-time": "110 ms",
+    "total-blocking-time": "240 ms",
     "cumulative-layout-shift": "0",
     "speed-index": "0.9 s"
   },
@@ -19,10 +19,6 @@
     {
       "title": "Network dependency tree",
       "value": null
-    },
-    {
-      "title": "Render-blocking requests",
-      "value": "Est savings of 130 ms"
     }
   ]
 }
