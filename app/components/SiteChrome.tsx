@@ -7,5 +7,5 @@ export function SiteHeader() {
   return <header className="site-header"><div className="shell header-inner"><Brand /><nav aria-label="Main navigation"><Link href="/#catalog">Catalog</Link><Link href="/#about">About</Link></nav></div></header>;
 }
 export function SiteFooter() {
-  return <footer className="site-footer" id="about"><div className="shell footer-inner"><Brand /><p>Thoughtful gear for the water and beyond.</p><span>Field Supply Collection</span></div></footer>;
+  return <footer className="site-footer" id="about"><div className="shell footer-inner"><Brand /><p>Thoughtful gear for the water and beyond.</p><a className="credits-link" href="/products/credits.txt">Image credits</a><span>Field Supply Collection</span></div></footer>;
 }
