@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 function ReviewsPlaceholder() {
-  return <div className="reviews-placeholder" role="status"><span className="eyebrow">FIELD NOTES</span><p>Loading reviews...</p></div>;
+  return <div className="reviews-placeholder" role="status" aria-busy="true"><span className="eyebrow">FIELD NOTES</span><h2>Customer reviews</h2><p>Loading reviews...</p></div>;
 }
 
 const Reviews = dynamic(() => import("./Reviews"), {

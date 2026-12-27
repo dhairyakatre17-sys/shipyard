@@ -2,6 +2,10 @@
 
 A nautical field-supply catalog built with Next.js and TypeScript.
 
+## Repository
+
+[ShipYard on GitHub](https://github.com/dhairyakatre17-sys/shipyard)
+
 ## Pages URL
 
 [https://dhairyakatre17-sys.github.io/shipyard/](https://dhairyakatre17-sys.github.io/shipyard/)
@@ -27,5 +31,7 @@ Open http://localhost:3000. Product pages are generated from `app/data/products.
 npm run lint
 npm run build
 ```
+
+The app uses [next/font/local](app/layout.tsx) for Inter and [next/dynamic](app/components/ReviewsLoader.tsx) to load the reviews chart near the viewport. The [404 page](app/not-found.tsx) handles missing routes.
 
 The static export is written to `out/`. GitHub Actions publishes it to the `/shipyard` base path. Product photos use pre-generated responsive WebP sizes, and the first product photograph is preloaded. [Photo credits](public/products/credits.txt) are included in the site.
