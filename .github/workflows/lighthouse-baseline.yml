@@ -1,0 +1,41 @@
+name: Baseline mobile Lighthouse
+on:
+  push:
+    branches: [feature/deploy]
+    paths: [.github/workflows/lighthouse-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Measure production build
+        shell: bash
+        run: |
+          npm run start -- --port 3103 > "$RUNNER_TEMP/next.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3103/ > /dev/null; then break; fi
+            sleep 2
+          done
+          npm install --prefix "$RUNNER_TEMP/lighthouse" lighthouse@13.9.1
+          export CHROME_PATH="$(command -v google-chrome)"
+          node "$RUNNER_TEMP/lighthouse/node_modules/lighthouse/cli/index.js" http://localhost:3103/ --only-categories=performance --form-factor=mobile --chrome-flags="--headless --disable-gpu" --output=json --output=html --output-path="$RUNNER_TEMP/baseline" --quiet
+          node - <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          const r = require(process.env.RUNNER_TEMP + '/baseline.report.json');
+          console.log('## Baseline mobile Lighthouse');
+          console.log('Performance: **' + Math.round(r.categories.performance.score * 100) + '**');
+          for (const a of Object.values(r.audits).filter(a => a.score !== null && a.score < .9).sort((a,b) => a.score-b.score).slice(0, 8)) {
+            console.log('- ' + a.title + (a.displayValue ? ' — ' + a.displayValue : ''));
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-lighthouse
+          path: ${{ runner.temp }}/baseline.report.*
