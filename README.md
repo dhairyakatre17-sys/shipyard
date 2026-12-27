@@ -6,7 +6,7 @@ A nautical field-supply catalog built with Next.js and TypeScript.
 
 [ShipYard on GitHub](https://github.com/dhairyakatre17-sys/shipyard)
 
-## Pages URL
+## Live site
 
 [https://dhairyakatre17-sys.github.io/shipyard/](https://dhairyakatre17-sys.github.io/shipyard/)
 
@@ -14,7 +14,7 @@ Lighthouse mobile Performance: **<!-- score -->96/100<!-- /score -->**
 
 Last measured: <!-- measured -->2026-12-27T05:53:51.556Z<!-- /measured -->
 
-The Pages site publishes when this change is merged into main. The [mobile report screenshot](docs/lighthouse-mobile.png) and [audit summary](docs/lighthouse-mobile-summary.json) come from the production static export served locally on the Actions runner.
+The site is deployed on GitHub Pages. The [successful deployment and verification run](https://github.com/dhairyakatre17-sys/shipyard/actions/runs/52067308621) checked the catalog, styles, images, all six product pages and the missing-product 404. Try the [Wave Runner detail page](https://dhairyakatre17-sys.github.io/shipyard/products/wave-runner/). The [mobile report screenshot](docs/lighthouse-mobile.png) and [audit summary](docs/lighthouse-mobile-summary.json) come from the production static export served locally on the Actions runner.
 
 ## Run locally
 
